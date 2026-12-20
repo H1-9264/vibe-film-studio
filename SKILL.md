@@ -15,26 +15,32 @@ agent_created: true
 - 需要**视频封面海报**、片尾参考文献/图片来源、配乐踩点方案
 - 用户说"用代码做动画"、"vibe 视频"、"像 Vibe知识大赏那样"、"做个科普短片"
 
-## 依赖（先确认，没有就装）
+## 依赖（克隆即用：引擎 / 字体 / 风格库都在本仓库）
+
+`<SKILL>` = 本仓库根目录（`git clone` 的目录，如 `~/vibe-film-studio`）。本仓库不依赖任何外部技能平台；
+`SKILL.md` 既可给任意编程 Agent（Claude Code / Codex / Cursor / WorkBuddy…）读，也可由人照着敲命令。
 
 | 依赖 | 位置/安装 | 用途 |
 |---|---|---|
-| **vibe-knowledge-film** 技能（引擎） | `~/.workbuddy/skills/vibe-knowledge-film/`（`engine/render.py` `audio.py` `vk.js` `vk-kit.js` `fonts/`） | 2D 逐帧渲染、字幕套件、混音 |
-| Python 包 | `pip install playwright Pillow numpy scipy` | 渲染/图像/音乐分析/混音 |
-| 浏览器 | Chrome（playwright 用 `channel="chrome"`） | 无头渲染 |
+| **2D 引擎（自带）** | `<SKILL>/engine/`（`render.py` `audio.py` `vk.js` `vk-kit.js` `index.html` `fonts/`） | 逐帧渲染、字幕套件、混音；见 `engine/PROVENANCE.md` |
+| Python 包 | `pip install -r requirements.txt`（playwright Pillow numpy scipy） | 渲染/图像/音乐分析/混音 |
+| 浏览器 | 系统 Chrome/Chromium；没有则 `python -m playwright install chromium`（引擎自动回退） | 无头渲染 |
 | ffmpeg / ffprobe | PATH | 转码、探测、apad |
-| Blender 5.3（可选） | `D:/Program Files/Blender Foundation/Blender 5.3/blender.exe` | 3D 底板（有独显才开） |
+| Blender 5.x（可选） | PATH 或常见安装位置 | 3D 底板（有独显才开；纯 2D 成片不需要） |
+| 341 风格库（自带） | `<SKILL>/assets/styles341/` | 选风格（离线可搜） |
+
+> 选配：如果你在用 WorkBuddy，可把仓库放到 `~/.workbuddy/skills/vibe-film-studio` 当技能用；其它平台克隆到任意目录即可。
 
 ---
 
-## 快速开始（3 条命令）
+## 快速开始（4 条命令）
 
 ```bash
-PLUGIN=~/.workbuddy/skills/vibe-film-studio
-python $PLUGIN/scripts/preflight.py                              # 开工体检（依赖/引擎/字体/浏览器/Blender/风格库）
-python $PLUGIN/scripts/new_project.py  <工程目录> --world C       # 建工程+4 份模板
-python $PLUGIN/scripts/analyze_music.py "<配乐.mp3>" --seg 10      # 音乐分析→plan.md §2
-python $PLUGIN/scripts/style_search.py --q 星空 粒子 --limit 12    # 从 341 风格库挑风格
+SKILL=<本仓库根目录>                                               # 如 ~/vibe-film-studio
+python $SKILL/scripts/preflight.py                                # 开工体检（依赖/引擎/字体/浏览器/Blender/风格库）
+python $SKILL/scripts/new_project.py  <工程目录> --world C         # 建工程+4 份模板
+python $SKILL/scripts/analyze_music.py "<配乐.mp3>" --seg 10        # 音乐分析→plan.md §2
+python $SKILL/scripts/style_search.py --q 星空 粒子 --limit 12      # 从 341 风格库挑风格
 ```
 之后按下面 9 阶段走。**不是科普？** 先读 `references/use-cases.md`（8 种片子模板），换叙事壳/时长/色板/风格即可。
 
@@ -124,7 +130,9 @@ python $PLUGIN/scripts/style_search.py --q 星空 粒子 --limit 12    # 从 341
 ```
 vibe-film-studio/
 ├── SKILL.md                       ← 本文件（路由）
-├── README.md / LICENSE            ← GitHub 说明页 / MIT（原创部分；styles341 除外）
+├── README.md / LICENSE / requirements.txt
+├── engine/                        ← 自带 2D 引擎（克隆即用）：render.py / audio.py / vk.js / vk-kit.js / index.html / fonts/(OFL)
+│   └── PROVENANCE.md              ← 来源与许可（源自 MIT 的 vibe-knowledge-film，已内联 + 跨平台浏览器回退）
 ├── references/
 │   ├── workflow.md                ← 九阶段 SOP + 命令 + 返工点（先读）
 │   ├── aesthetics.md              ← 深空仪表：色板/字体/运镜/王炸/反 v1 清单 + 代码
@@ -139,6 +147,7 @@ vibe-film-studio/
 ├── scripts/
 │   ├── preflight.py               ← 开工体检（依赖/引擎/字体/浏览器/Blender/风格库）
 │   ├── new_project.py             ← 建工程（调 new_film.py + 目录 + 4 份模板）
+│   ├── new_film.py                ← 生成 index.html + film.js 骨架
 │   ├── analyze_music.py           ← 音乐结构/能量/重音/质心/BPM/自动分段
 │   ├── check_audio.py             ← 逐秒响度（验收配乐停点、尾部静音）
 │   ├── style_search.py            ← 检索 341 风格库（--q/--cat/--show/--random）

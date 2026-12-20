@@ -82,7 +82,7 @@ codec_type=audio  codec_name=aac
 ```
 ```bash
 ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of default=noprint_wrappers=1 renders/final.mp4
-python <skill>/scripts/check_audio.py renders/final.mp4 --from 128 --to 139
+python <SKILL>/scripts/check_audio.py renders/final.mp4 --from 128 --to 139
 ```
 
 ---
@@ -92,5 +92,5 @@ python <skill>/scripts/check_audio.py renders/final.mp4 --from 128 --to 139
 - [ ] `final.mp4` 在工程 `renders/` 下；`poster/cover_1920x1080.png` 在 `poster/` 下
 - [ ] 海报文字没压住主体；标题/英文/信息条不重叠
 - [ ] `plan.md` / `storyboard.md` / `design.md` / `assets/CREDITS.md` 都在工程里（下次可复用）
-- [ ] 项目日志已追加（`.workbuddy/memory/YYYY-MM-DD.md`）
+- [ ] 项目日志已追加（工程内 `LOG.md`，或所用 Agent 平台的工作区笔记）
 - [ ] 用 `present_files` 交付：final.mp4 放第一位

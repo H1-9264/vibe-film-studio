@@ -5,22 +5,20 @@
   python new_project.py <工程目录> [--world C] [--force]
 
 做的事:
-  1) 调 vibe-knowledge-film/scripts/new_film.py 生成 index.html + film.js 骨架 (--world C = 夜曲, B = 寓言)
+  1) 调本仓库自带的 scripts/new_film.py 生成 index.html + film.js 骨架 (--world C = 夜曲, B = 寓言)
   2) 建 assets/ audio/ renders/ renders/plates/ review/ poster/
-  3) 把 templates/plan_template.md、storyboard_template.md 拷进工程 (已存在则不覆盖)
-引擎路径: 环境变量 VK_HOME 或默认 ~/.workbuddy/skills/vibe-knowledge-film
+  3) 把 assets/templates/ 里的 plan / storyboard / design / credits 模板拷进工程 (已存在则不覆盖)
+
+引擎随仓库自带 (./engine)，不依赖 WorkBuddy：
+  渲染:  python engine/render.py <工程> --sheet 16
+  混音:  python engine/audio.py  <工程> --bgm 曲子.mp3 -8
 """
 import argparse, os, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
-VK = Path(os.environ.get("VK_HOME", Path.home() / ".workbuddy" / "skills" / "vibe-knowledge-film"))
-if not VK.exists():
-    # 常见备选
-    for cand in [Path("C:/Users/admin/.workbuddy/skills/vibe-knowledge-film")]:
-        if cand.exists():
-            VK = cand; break
+VK = HERE if (HERE / "new_film.py").exists() else SKILL
 
 
 def main():
@@ -31,9 +29,9 @@ def main():
     a = ap.parse_args()
     proj = Path(a.proj).resolve()
     proj.mkdir(parents=True, exist_ok=True)
-    new_film = VK / "scripts" / "new_film.py"
+    new_film = VK / "new_film.py"
     if not new_film.exists():
-        print("找不到 new_film.py:", new_film, "→ 设 VK_HOME 指向 vibe-knowledge-film 技能目录"); sys.exit(1)
+        print("找不到 new_film.py:", new_film, "→ 确认仓库完整（scripts/new_film.py + engine/ 都应在）"); sys.exit(1)
     cmd = [sys.executable, str(new_film), str(proj), "--world", a.world]
     if a.force:
         cmd.append("--force")
@@ -47,6 +45,7 @@ def main():
             shutil.copy(src, dst)
     print("工程就绪:", proj)
     print("目录: assets/ audio/ renders/ review/ poster/  文件: index.html film.js plan.md storyboard.md design.md credits.md")
+    print("下一步: 读 plan.md / storyboard.md 模板，按 SKILL.md 的 P1–P9 走；改完 film.js 后用 engine/render.py --sheet 看效果。")
 
 
 if __name__ == "__main__":

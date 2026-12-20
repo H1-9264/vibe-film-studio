@@ -92,4 +92,4 @@
 | `references/engine-cheatsheet.md` | 引擎 API + 踩坑速查 |
 | 旧工程 `gps-v2/film.js`（参考案例） | 看结构、抄构件（`camAt/jitter/photoCircle/earth/plateAt`） |
 
-> 引擎本体在 `~/.workbuddy/skills/vibe-knowledge-film/`（本 skill 依赖它，不重复造轮子）。
+> 引擎本体就在仓库自带 `engine/`（含字体与 `audio.py`），克隆即用，不需要任何外部技能平台。

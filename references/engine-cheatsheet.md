@@ -1,6 +1,6 @@
-# 引擎速查 · vibe-knowledge-film 2D 引擎
+# 引擎速查 · 自带 2D 引擎（`engine/`）
 
-> 位置：`C:/Users/admin/.workbuddy/skills/vibe-knowledge-film/`（下文 `VK_HOME`）。引擎留在技能目录，工程里只需 `index.html` + `film.js`。
+> 位置：`<SKILL>/engine/`（`<SKILL>` = 本仓库根目录，下面所有命令里的 `$SKILL` 都是它）。引擎随仓库自带（源自 MIT 许可的 vibe-knowledge-film，见 `engine/PROVENANCE.md`），工程里只需 `index.html` + `film.js`。
 > 画面是 `t` 的**纯函数**（`seek(t)` 可任意跳），所以能只渲一段、只截几帧、乱序截。
 
 ---
@@ -8,7 +8,7 @@
 ## 1. 命令
 
 ```bash
-R="$VK_HOME/engine/render.py"
+R="$SKILL/engine/render.py"
 python "$R" <工程>                              # 全片 → renders/raw.mp4（无声）
 python "$R" <工程> --jobs 4                     # 全片 4 路并行（长片必用）
 python "$R" <工程> --stills 2.5 8.5 17          # 截几帧 → review/s_0002.50.png
@@ -20,13 +20,13 @@ python "$R" <工程> --events                     # 导出音效事件表 → au
 python "$R" <工程> --det                        # 确定性自检（本环境 flaky，见 qa.md）
 python "$R" <工程> --serve                      # 本地预览 http://127.0.0.1:8765/?play
 
-A="$VK_HOME/engine/audio.py"
+A="$SKILL/engine/audio.py"
 python "$A" <工程>                              # 读 events.json → audio/score.wav → renders/final.mp4
 python "$A" <工程> --bgm 曲子.mp3 [-8]          # 配乐垫底（默认 -8 dB）+ 事件音
 python "$A" <工程> --bgm audio/bgm_once.wav -8  # 一次性配乐（不循环）
 python "$A" <工程> --wav-only                   # 只出 wav
 
-python "$VK_HOME/scripts/new_film.py" <工程> --world C   # 建骨架（C 夜曲 / B 寓言）
+python "$SKILL/scripts/new_film.py" <工程> --world C   # 建骨架（C 夜曲 / B 寓言）；或 scripts/new_project.py
 ```
 > 用本 skill 的 `scripts/new_project.py <工程> --world C` 更省事：它顺便建好 `assets/ audio/ renders/ renders/plates/ review/ poster/` 并拷入 `plan.md` / `storyboard.md` 模板。
 

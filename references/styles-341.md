@@ -26,12 +26,12 @@
 ## 2. 检索命令（`scripts/style_search.py`）
 
 ```bash
-python <skill>/scripts/style_search.py --q 星空 粒子 光 --limit 15    # 关键词（多词 OR 排序）
-python <skill>/scripts/style_search.py --cat AG --limit 26            # 26 个带参考实现的代码样片
-python <skill>/scripts/style_search.py --cat M                        # 动态风格
-python <skill>/scripts/style_search.py --show A3                      # 看完整提示词 + 参考 JS + 静帧路径
-python <skill>/scripts/style_search.py --random --cat AG              # 随机抽一条找灵感
-python <skill>/scripts/style_search.py --q 讲解 --has-still           # 只搜带静帧的
+python <SKILL>/scripts/style_search.py --q 星空 粒子 光 --limit 15    # 关键词（多词 OR 排序）
+python <SKILL>/scripts/style_search.py --cat AG --limit 26            # 26 个带参考实现的代码样片
+python <SKILL>/scripts/style_search.py --cat M                        # 动态风格
+python <SKILL>/scripts/style_search.py --show A3                      # 看完整提示词 + 参考 JS + 静帧路径
+python <SKILL>/scripts/style_search.py --random --cat AG              # 随机抽一条找灵感
+python <SKILL>/scripts/style_search.py --q 讲解 --has-still           # 只搜带静帧的
 ```
 - 类别参数：`A B C D E F G`（单字母）或 `AG`（全部样片）/ `M / K / Z / H / L / V / X / R / O`
 - 索引：`assets/styles341/styles_index.json`（341 条：id / 名称 / 长什么样 / 适合 / 关键词 / 路径 / 静帧路径）

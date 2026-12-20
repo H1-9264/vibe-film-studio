@@ -7,7 +7,7 @@
 ## 1. 分析（一条命令）
 
 ```bash
-python <skill>/scripts/analyze_music.py "曲子.mp3" --seg 10
+python <SKILL>/scripts/analyze_music.py "曲子.mp3" --seg 10
 ```
 输出 6 块：基础信息（时长/峰值/平均 dB）→ 每 10s 能量表 → 重音突增点 → 频谱质心 → BPM 自相关 → 自动分段建议。
 
@@ -62,8 +62,8 @@ python <skill>/scripts/analyze_music.py "曲子.mp3" --seg 10
 
 ```bash
 # 事件表 → score.wav → final.mp4
-python "$VK_HOME/engine/render.py" <工程> --events
-python "$VK_HOME/engine/audio.py" <工程> --bgm "曲子.mp3" -8
+python "$SKILL/engine/render.py" <工程> --events
+python "$SKILL/engine/audio.py" <工程> --bgm "曲子.mp3" -8
 ```
 - `-8` = 配乐比事件音低 8 dB（默认）；配乐很满时用 `-6`～`-10` 微调。
 - 事件名（`fr.sfx(t, name, {gain, dur})`）：
@@ -83,7 +83,7 @@ ffmpeg -y -i "曲子.mp3" -af "apad=whole_dur=139.2" -ar 48000 -c:a pcm_s16le au
 ## 5. 验收
 
 ```bash
-python <skill>/scripts/check_audio.py renders/final.mp4 --from 126 --to 139
+python <SKILL>/scripts/check_audio.py renders/final.mp4 --from 126 --to 139
 ```
 - 期望：配乐结束处（例 131–133s）dB 快速掉到 -60 以下；片尾静音段 -180 dB
 - 整体：平均约 -14 ～ -18 dBFS，峰值 ≤ -1 dB（不削波）

@@ -4,7 +4,7 @@
 流程 (两步):
   1) 出干净底图 (关掉字幕/章节标, 只渲一帧):
        在 film.js 里临时把  K.subs(...)  和  K.chapterMark(...)  两行注释掉
-       python .../vibe-knowledge-film/engine/render.py <工程> --stills 131
+       python <SKILL>/engine/render.py <工程> --stills 131
        把 review/s_0131.00.png 存成 review/poster_base.png  (之后记得把 film.js 还原)
   2) 排版:
        python make_poster.py --base review/poster_base.png --out poster/cover_1920x1080.png \
@@ -23,10 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1920, 1080
-FONT_DIRS = [
-    r"C:/Users/admin/.workbuddy/skills/vibe-knowledge-film/engine/fonts/",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts") + "/",
-]
+FONT_DIRS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine", "fonts") + "/"]
 GOLD_STOPS = [(0, (255, 243, 214)), (0.35, (255, 217, 120)), (0.7, (255, 200, 87)), (1, (245, 154, 60))]
 WHITE = (243, 246, 252)
 MIST = (140, 151, 181)

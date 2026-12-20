@@ -3,6 +3,7 @@
 > 目标：**又快又省额度**地做出「Vibe 知识大赏」级别的代码动画短片。
 > 原则：**先定死（plan/storyboard/design），再一次性写码，再用截图小步验收，最后只渲一遍全片。**
 > 任何一步返工都要回到文档层改，不要在代码里盲改。
+> 路径约定：`<SKILL>` = 本仓库根目录（如 `~/vibe-film-studio`）；引擎在 `<SKILL>/engine/`，字体、风格库、模板都在仓库内，克隆即用。
 
 ---
 
@@ -40,9 +41,9 @@
 
 **选风格**（可选，2 分钟内）：
 ```bash
-python <skill>/scripts/style_search.py --q 星空 粒子 光 --limit 15
-python <skill>/scripts/style_search.py --cat AG --limit 26      # 26 个带参考实现代码的样片
-python <skill>/scripts/style_search.py --show A3                 # 看完整提示词 + 参考 JS
+python <SKILL>/scripts/style_search.py --q 星空 粒子 光 --limit 15
+python <SKILL>/scripts/style_search.py --cat AG --limit 26      # 26 个带参考实现代码的样片
+python <SKILL>/scripts/style_search.py --show A3                 # 看完整提示词 + 参考 JS
 ```
 从结果挑 **2–4 个**，写进 plan.md：`主视觉基调 1 个 + 动效语法 1–2 个 + 版式/配色 0–1 个`。
 例如：`A3 大字冲击（砸字）+ B2 萤火光尘（金点母题）+ M18 3Blue1Brown（讲解节奏）+ H 暗底金（版式）`。
@@ -67,8 +68,8 @@ python <skill>/scripts/style_search.py --show A3                 # 看完整提�
 
 ### 素材（真实、高清、可商用）
 ```bash
-python <skill>/scripts/fetch_wikimedia.py search "GPS satellite" --limit 10
-python <skill>/scripts/fetch_wikimedia.py get "File:GPS Satellite NASA art-iif.jpg" --out assets --name gps_sat.jpg --meta assets/CREDITS.md
+python <SKILL>/scripts/fetch_wikimedia.py search "GPS satellite" --limit 10
+python <SKILL>/scripts/fetch_wikimedia.py get "File:GPS Satellite NASA art-iif.jpg" --out assets --name gps_sat.jpg --meta assets/CREDITS.md
 ```
 - 来源优先级：**Wikimedia Commons（公有领域 / CC）> NASA / ESA / NIST 官网 > 自己渲染**
 - 每张图记录：文件名 / 许可 / 作者 / 链接 → `assets/CREDITS.md`（片尾要用）
@@ -84,7 +85,7 @@ python <skill>/scripts/fetch_wikimedia.py get "File:GPS Satellite NASA art-iif.j
 > 音乐不是"背景"，是**时间骨架**。先分析音乐，再决定片长、段落和踩点。
 
 ```bash
-python <skill>/scripts/analyze_music.py "曲子.mp3" --seg 10
+python <SKILL>/scripts/analyze_music.py "曲子.mp3" --seg 10
 ```
 把输出抄进 `plan.md §2`：
 1. **时长** → 片长（片尾字幕若加 6s，可把配乐 `apad` 成一次性 139s，见 P8）
@@ -151,7 +152,7 @@ python <skill>/scripts/analyze_music.py "曲子.mp3" --seg 10
 ## P5 · 资产（与 P6 并行）
 
 ```bash
-python <skill>/scripts/new_project.py <工程目录> --world C     # 骨架 + 空目录 + 模板
+python <SKILL>/scripts/new_project.py <工程目录> --world C     # 骨架 + 空目录 + 模板
 ```
 然后：
 - 把 P1 的图片拷进 `assets/`，写好 `assets/CREDITS.md`
@@ -208,7 +209,7 @@ const T = { title: 9.8, ... , end: 133 };
 
 ```bash
 # 一轮：先拼一张 sheet 看 6–10 个关键时刻（最省额度）
-python <vibe-knowledge-film>/engine/render.py <工程> --sheet 2.5 8.5 17.5 30 63 76 89 107 131
+python <SKILL>/engine/render.py <工程> --sheet 2.5 8.5 17.5 30 63 76 89 107 131
 ```
 - 看 sheet 时**一次把所有问题列出来**（编号），然后一批 Edit 改完，再只重截涉及的时刻：`--stills 43 75`。
 - 重点检查 5 件事（详见 `references/qa.md`）：① 字幕压不压主体/清不清 ② 有没有空白帧或时间缝 ③ 数字/文字对不对 ④ 每镜有没有在动 ⑤ 有没有元素重叠/跑偏。
@@ -236,7 +237,7 @@ python <vibe-knowledge-film>/engine/render.py <工程> --sheet 2.5 8.5 17.5 30 6
    配乐自然播完（约 133s）后到 139s（片尾）是静音。
 3. **导出事件表 + 全片渲染 + 合成**（一条链，后台）：
    ```bash
-   R=<vibe-knowledge-film>/engine
+   R=<SKILL>/engine
    python $R/render.py <工程> --events
    python $R/render.py <工程> --jobs 4
    python $R/audio.py <工程> --bgm audio/bgm_once.wav -8
@@ -244,7 +245,7 @@ python <vibe-knowledge-film>/engine/render.py <工程> --sheet 2.5 8.5 17.5 30 6
 4. **验收**：
    ```bash
    ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of default=noprint_wrappers=1 renders/final.mp4
-   python <skill>/scripts/check_audio.py renders/final.mp4 --from 128 --to 139   # 配乐停没停、尾部静不静
+   python <SKILL>/scripts/check_audio.py renders/final.mp4 --from 128 --to 139   # 配乐停没停、尾部静不静
    ```
    - 抽 2–3 帧成片帧复核（`ffmpeg -y -i renders/final.mp4 -ss 8.4 -frames:v 1 review/x.png`）
    - 响度：平均约 -14 ~ -18 dBFS 合理；不要削波（峰值 > -0.5 dB 要压）
@@ -257,10 +258,10 @@ python <vibe-knowledge-film>/engine/render.py <工程> --sheet 2.5 8.5 17.5 30 6
 
 1. **封面海报**（两步，见 `scripts/make_poster.py` 头部注释）：
    - 临时注释 `film.js` 里的 `K.subs(...)` 与 `K.chapterMark(...)` → `--stills <最佳帧>` → 存 `review/poster_base.png` → **还原 film.js**
-   - `python <skill>/scripts/make_poster.py --base review/poster_base.png --out poster/cover_1920x1080.png --title … --en … --hook … --credit …`
+   - `python <SKILL>/scripts/make_poster.py --base review/poster_base.png --out poster/cover_1920x1080.png --title … --en … --hook … --credit …`
    - 看一次图：文字别压主体；标题下方英文按字形 bbox 避让
 2. **交付清单**（`present_files`）：`renders/final.mp4`（第一）、`poster/cover_1920x1080.png`、可选 `plateA.mp4`、文档
-3. **写日志**：在 `<workspace>/.workbuddy/memory/YYYY-MM-DD.md` 追加 6–10 行（选题/事实/音乐/设计/成片/踩坑/待办）
+3. **写日志**：在工程里 `LOG.md`（或所用 Agent 平台的工作区笔记）追加 6–10 行（选题/事实/音乐/设计/成片/踩坑/待办）
 
 ---
 
