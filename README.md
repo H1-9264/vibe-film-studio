@@ -1,11 +1,13 @@
 # Vibe Film Studio · 代码动画短片全流程（开源工作流 / Skill）
 
+[**简体中文**](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
 > 把一句话想法，变成一条 **「Vibe 知识大赏」风格**的代码动画成片 + 封面海报 + 片尾文献。
 > 无旁白、读底部一行字幕、屏上把每句话「演」出来。适用于：**科普 / 数据解说 / 历史时间线 / 产品发布 / 情绪金句 / 教程 / 国风 / 竖屏短视频**——同一套流水线，换叙事壳与风格。
 >
 > 方法论来自真实成品《相对论 · 你的导航》（139 秒科普短片，17 镜，2D 引擎 + Blender 3D 混合，见 [`examples/relativity/`](examples/relativity/)）。
 
-**克隆即用，不依赖任何平台**：渲染引擎（含 6 套 OFL 字体）、9 份手册、8 个脚本、4 份模板、341 风格库、示例全部在本仓库里。任何读得懂 `SKILL.md` 的编程 Agent（Claude Code / Codex / Cursor / WorkBuddy / …）或你自己，都能直接照它做片。
+**克隆即用，不依赖任何平台**：渲染引擎（含 6 套 OFL 字体）、9 份手册、8 个脚本、4 份模板、341 风格库、示例全部在本仓库里。英文版流程指南见 [`SKILL.en.md`](SKILL.en.md)。任何读得懂 `SKILL.md` 的编程 Agent（Claude Code / Codex / Cursor / WorkBuddy / …）或你自己，都能直接照它做片。
 
 ---
 
@@ -81,8 +83,9 @@ python $SK/engine/audio.py  ~/films/my-film --bgm bgm_once.wav -8   # 合成配�
 
 ```
 vibe-film-studio/
-├── SKILL.md                       ← 入口（九阶段路由 + 三条主线 + 7 条审美铁律）
-├── README.md / LICENSE / requirements.txt
+├── SKILL.md / SKILL.en.md         ← 入口（九阶段路由 + 三条主线 + 7 条审美铁律；英文版指南）
+├── README.md · README.{en,zh-TW,ja,ko,es,fr,de}.md   ← 8 种语言说明
+├── LICENSE / requirements.txt
 ├── engine/                        ← 自带 2D 引擎（克隆即用，无需外部技能）
 │   ├── render.py                  逐帧 seek→截图→ffmpeg；--stills/--sheet/--motion/--clip/--jobs/--events/--serve
 │   ├── audio.py                   事件音效 + 配乐合成

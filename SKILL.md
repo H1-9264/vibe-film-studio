@@ -130,7 +130,9 @@ python $SKILL/scripts/style_search.py --q 星空 粒子 --limit 12      # 从 34
 ```
 vibe-film-studio/
 ├── SKILL.md                       ← 本文件（路由）
-├── README.md / LICENSE / requirements.txt
+├── SKILL.en.md                    ← English guide for coding agents（同一流程的英文版）
+├── README.md · README.{en,zh-TW,ja,ko,es,fr,de}.md   ← 8 种语言说明页
+├── LICENSE / requirements.txt
 ├── engine/                        ← 自带 2D 引擎（克隆即用）：render.py / audio.py / vk.js / vk-kit.js / index.html / fonts/(OFL)
 │   └── PROVENANCE.md              ← 来源与许可（源自 MIT 的 vibe-knowledge-film，已内联 + 跨平台浏览器回退）
 ├── references/
